@@ -1125,10 +1125,10 @@
         });
 
         // Stare at the eye: nervous blinking at 9s,
-        // a spasm and anger at 15s, repeating every 10s
+        // a spasm and anger at 15s, repeating every 10s.
+        // Once angry it stays angry until the page reloads.
         let stareTimers = [];
         let darting = null;
-        let calmTimer = null;
 
         function later(ms, action) {
           stareTimers.push(setTimeout(action, ms));
@@ -1165,7 +1165,6 @@
         }
 
         visitorEye.addEventListener("mouseenter", () => {
-          clearTimeout(calmTimer);
           stareCycle(15000);
         });
 
@@ -1174,9 +1173,6 @@
           stareTimers = [];
           clearInterval(darting);
           visitorEye.classList.remove("spasm");
-          calmTimer = setTimeout(() => {
-            visitorEye.classList.remove("angry");
-          }, 1000);
         });
       } else {
         setInterval(() => {
