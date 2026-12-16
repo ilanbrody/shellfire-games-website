@@ -919,7 +919,7 @@
     }
 
     // VISITOR EYE
-    // Counts each browser once (free Abacus counter API).
+    // Counts every page load (free Abacus counter API).
     const COUNTER_URL =
       "https://abacus.jasoncameron.dev";
     const COUNTER_KEY = "shellfiregames.com/visits";
@@ -929,20 +929,8 @@
     const countLabel =
       document.getElementById("visitor-count");
 
-    let alreadyVisited = false;
-
-    try {
-      alreadyVisited =
-        localStorage.getItem("shellfire-visited") === "1";
-      localStorage.setItem("shellfire-visited", "1");
-    } catch (error) {
-      // Private mode: count this visit and move on
-    }
-
     const countRequest = fetch(
-      COUNTER_URL +
-      (alreadyVisited ? "/get/" : "/hit/") +
-      COUNTER_KEY
+      COUNTER_URL + "/hit/" + COUNTER_KEY
     )
       .then((response) => response.json())
       .then((data) => data.value);
