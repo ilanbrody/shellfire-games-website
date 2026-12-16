@@ -481,7 +481,18 @@
       border-radius: 40px;
       box-shadow: 0 10px 30px #0008;
       backdrop-filter: blur(10px);
-      animation: fadeUp 0.8s ease 0.4s both;
+      opacity: 0;
+      transform: translateY(30px);
+      pointer-events: none;
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+    }
+
+    .visitor-eye.shown {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
     .visitor-eye svg {
@@ -494,7 +505,10 @@
     .eyeball {
       transform-origin: 30px 18px;
       transform: scaleY(0.05);
-      animation: eyeOpen 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) 1s forwards;
+    }
+
+    .visitor-eye.shown .eyeball:not(.open) {
+      animation: eyeOpen 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.4s forwards;
     }
 
     .eyeball.open {
@@ -536,6 +550,81 @@
 
     .iris {
       transition: transform 0.25s ease-out;
+    }
+
+    /* Stare at the eye too long and it gets angry */
+
+    .lid {
+      transform: translateY(-26px);
+      transition: transform 0.2s ease;
+    }
+
+    .brow {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .pupil {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .visitor-eye.angry {
+      border-color: #ff3b2f;
+      box-shadow:
+        0 0 24px #ff3b2f66,
+        0 10px 30px #0008;
+    }
+
+    .visitor-eye.angry .iris-color {
+      fill: url(#iris-angry);
+    }
+
+    .visitor-eye.angry .lid {
+      transform: translateY(0);
+    }
+
+    .visitor-eye.angry .brow {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .visitor-eye.angry .pupil {
+      transform: scale(0.55);
+    }
+
+    .visitor-eye.angry .visitor-count {
+      color: #ff5a4a;
+    }
+
+    .visitor-eye.spasm svg {
+      animation: eyeSpasm 0.09s linear infinite;
+    }
+
+    .visitor-eye.spasm .iris {
+      transition-duration: 0.04s;
+    }
+
+    @keyframes eyeSpasm {
+      0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      25% {
+        transform: translate(-2px, 1px) rotate(-7deg);
+      }
+
+      50% {
+        transform: translate(2px, -1px) rotate(6deg);
+      }
+
+      75% {
+        transform: translate(-1px, -2px) rotate(-4deg);
+      }
     }
 
     .visitor-count {
@@ -825,7 +914,20 @@
           <stop offset="55%" stop-color="#ff7938"/>
           <stop offset="100%" stop-color="#8a2a10"/>
         </radialGradient>
+        <radialGradient id="iris-angry" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd0a0"/>
+          <stop offset="50%" stop-color="#ff2a1a"/>
+          <stop offset="100%" stop-color="#5a0805"/>
+        </radialGradient>
       </defs>
+
+      <path
+        class="brow"
+        d="M6 -3 L54 6"
+        stroke="#ff3b2f"
+        stroke-width="4"
+        stroke-linecap="round"
+      />
 
       <g class="eyeball" id="eyeball">
         <path
@@ -834,10 +936,11 @@
         />
         <g clip-path="url(#eye-shape)">
           <g class="iris" id="iris">
-            <circle cx="30" cy="18" r="11" fill="url(#iris-fire)"/>
-            <circle cx="30" cy="18" r="4.5" fill="#120a08"/>
+            <circle class="iris-color" cx="30" cy="18" r="11" fill="url(#iris-fire)"/>
+            <circle class="pupil" cx="30" cy="18" r="4.5" fill="#120a08"/>
             <circle cx="33" cy="14.5" r="2" fill="#ffffffcc"/>
           </g>
+          <path class="lid" d="M-2 -12 H62 V14 L-2 8 Z" fill="#141820"/>
         </g>
         <path
           d="M2 18 Q30 -6 58 18 Q30 42 2 18 Z"
@@ -924,6 +1027,8 @@
       "https://abacus.jasoncameron.dev";
     const COUNTER_KEY = "shellfiregames.com/visits";
 
+    const visitorEye =
+      document.querySelector(".visitor-eye");
     const eyeball = document.getElementById("eyeball");
     const iris = document.getElementById("iris");
     const countLabel =
@@ -981,10 +1086,14 @@
       eyeball.classList.add("open");
 
       // Blink every few seconds
-      function blink() {
+      function blinkOnce() {
         eyeball.classList.remove("blink");
         void eyeball.getBBox();
         eyeball.classList.add("blink");
+      }
+
+      function blink() {
+        blinkOnce();
         setTimeout(blink, 2500 + Math.random() * 4000);
       }
 
@@ -998,6 +1107,10 @@
 
       if (window.matchMedia("(hover: hover)").matches) {
         document.addEventListener("mousemove", (event) => {
+          if (visitorEye.classList.contains("spasm")) {
+            return;
+          }
+
           const box = eyeball.getBoundingClientRect();
           const x = event.clientX -
             (box.left + box.width / 2);
@@ -1009,6 +1122,61 @@
             (x / distance) * Math.min(distance / 40, 7),
             (y / distance) * Math.min(distance / 40, 3)
           );
+        });
+
+        // Stare at the eye: nervous blinking at 9s,
+        // a spasm and anger at 15s, repeating every 10s
+        let stareTimers = [];
+        let darting = null;
+        let calmTimer = null;
+
+        function later(ms, action) {
+          stareTimers.push(setTimeout(action, ms));
+        }
+
+        function blinkBurst(count) {
+          for (let i = 0; i < count; i++) {
+            later(i * 300, blinkOnce);
+          }
+        }
+
+        function spasm() {
+          visitorEye.classList.add("spasm", "angry");
+          darting = setInterval(() => {
+            lookAt(
+              (Math.random() - 0.5) * 16,
+              (Math.random() - 0.5) * 7
+            );
+          }, 50);
+
+          later(1400, () => {
+            visitorEye.classList.remove("spasm");
+            clearInterval(darting);
+            lookAt(0, 0);
+          });
+        }
+
+        function stareCycle(delay) {
+          later(delay - 6000, () => blinkBurst(10));
+          later(delay, () => {
+            spasm();
+            stareCycle(10000);
+          });
+        }
+
+        visitorEye.addEventListener("mouseenter", () => {
+          clearTimeout(calmTimer);
+          stareCycle(15000);
+        });
+
+        visitorEye.addEventListener("mouseleave", () => {
+          stareTimers.forEach(clearTimeout);
+          stareTimers = [];
+          clearInterval(darting);
+          visitorEye.classList.remove("spasm");
+          calmTimer = setTimeout(() => {
+            visitorEye.classList.remove("angry");
+          }, 1000);
         });
       } else {
         setInterval(() => {
@@ -1028,6 +1196,20 @@
         startEye,
         { once: true }
       );
+    }
+
+    // Only show the eye at the bottom of the page
+    const footer = document.querySelector("footer");
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visitorEye.classList.toggle(
+          "shown",
+          entries[0].isIntersecting
+        );
+      }).observe(footer);
+    } else {
+      visitorEye.classList.add("shown");
     }
   </script>
 
