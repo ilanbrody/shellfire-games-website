@@ -465,6 +465,96 @@
       transform: translateY(0);
     }
 
+    /* VISITOR EYE */
+
+    .visitor-eye {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px 10px 12px;
+      background: rgba(20, 24, 32, 0.9);
+      border: 1px solid #ffffff18;
+      border-radius: 40px;
+      box-shadow: 0 10px 30px #0008;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+
+    .visitor-eye svg {
+      display: block;
+      width: 46px;
+      height: 28px;
+      overflow: visible;
+    }
+
+    .eyeball {
+      transform-origin: 30px 18px;
+      transform: scaleY(0.05);
+      animation: eyeOpen 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) 1s forwards;
+    }
+
+    .eyeball.open {
+      animation: none;
+      transform: scaleY(1);
+    }
+
+    .eyeball.open.blink {
+      animation: eyeBlink 0.22s ease;
+    }
+
+    @keyframes eyeOpen {
+      0% {
+        transform: scaleY(0.05);
+      }
+
+      45% {
+        transform: scaleY(0.35);
+      }
+
+      60% {
+        transform: scaleY(0.25);
+      }
+
+      100% {
+        transform: scaleY(1);
+      }
+    }
+
+    @keyframes eyeBlink {
+      0%, 100% {
+        transform: scaleY(1);
+      }
+
+      50% {
+        transform: scaleY(0.05);
+      }
+    }
+
+    .iris {
+      transition: transform 0.25s ease-out;
+    }
+
+    .visitor-count {
+      display: block;
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1.1;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visitor-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
     /* MOBILE */
 
     @media (max-width: 700px) {
@@ -498,6 +588,12 @@
       .elementfall-image {
         height: 190px;
       }
+
+      .visitor-eye {
+        right: 16px;
+        bottom: 16px;
+        padding: 8px 14px 8px 10px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -512,6 +608,10 @@
       .reveal {
         opacity: 1;
         transform: none;
+      }
+
+      .eyeball {
+        transform: scaleY(1);
       }
     }
   </style>
@@ -712,6 +812,48 @@
 
   </section>
 
+  <!-- VISITOR EYE -->
+
+  <aside class="visitor-eye" aria-live="polite">
+    <svg viewBox="0 0 60 36" aria-hidden="true">
+      <defs>
+        <clipPath id="eye-shape">
+          <path d="M2 18 Q30 -6 58 18 Q30 42 2 18 Z"/>
+        </clipPath>
+        <radialGradient id="iris-fire" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffdc8a"/>
+          <stop offset="55%" stop-color="#ff7938"/>
+          <stop offset="100%" stop-color="#8a2a10"/>
+        </radialGradient>
+      </defs>
+
+      <g class="eyeball" id="eyeball">
+        <path
+          d="M2 18 Q30 -6 58 18 Q30 42 2 18 Z"
+          fill="#f3eee6"
+        />
+        <g clip-path="url(#eye-shape)">
+          <g class="iris" id="iris">
+            <circle cx="30" cy="18" r="11" fill="url(#iris-fire)"/>
+            <circle cx="30" cy="18" r="4.5" fill="#120a08"/>
+            <circle cx="33" cy="14.5" r="2" fill="#ffffffcc"/>
+          </g>
+        </g>
+        <path
+          d="M2 18 Q30 -6 58 18 Q30 42 2 18 Z"
+          fill="none"
+          stroke="#ff7938"
+          stroke-width="2"
+        />
+      </g>
+    </svg>
+
+    <div>
+      <span class="visitor-count" id="visitor-count">&hellip;</span>
+      <span class="visitor-label">Visitors</span>
+    </div>
+  </aside>
+
   <!-- FOOTER -->
 
   <footer>
@@ -774,6 +916,130 @@
       sections.forEach((section) => {
         section.classList.add("visible");
       });
+    }
+
+    // VISITOR EYE
+    // Counts each browser once (free Abacus counter API).
+    const COUNTER_URL =
+      "https://abacus.jasoncameron.dev";
+    const COUNTER_KEY = "shellfiregames.com/visits";
+
+    const eyeball = document.getElementById("eyeball");
+    const iris = document.getElementById("iris");
+    const countLabel =
+      document.getElementById("visitor-count");
+
+    let alreadyVisited = false;
+
+    try {
+      alreadyVisited =
+        localStorage.getItem("shellfire-visited") === "1";
+      localStorage.setItem("shellfire-visited", "1");
+    } catch (error) {
+      // Private mode: count this visit and move on
+    }
+
+    const countRequest = fetch(
+      COUNTER_URL +
+      (alreadyVisited ? "/get/" : "/hit/") +
+      COUNTER_KEY
+    )
+      .then((response) => response.json())
+      .then((data) => data.value);
+
+    function showCount(total) {
+      if (typeof total !== "number" || total < 0) {
+        countLabel.textContent = "—";
+        return;
+      }
+
+      if (reducedMotion) {
+        countLabel.textContent = total.toLocaleString();
+        return;
+      }
+
+      const duration = 1200;
+      let start = null;
+
+      function tick(now) {
+        if (start === null) {
+          start = now;
+        }
+
+        const progress =
+          Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        countLabel.textContent =
+          Math.round(total * eased).toLocaleString();
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function startEye() {
+      countRequest
+        .then(showCount)
+        .catch(() => showCount(null));
+
+      if (reducedMotion) {
+        return;
+      }
+
+      eyeball.classList.add("open");
+
+      // Blink every few seconds
+      function blink() {
+        eyeball.classList.remove("blink");
+        void eyeball.getBBox();
+        eyeball.classList.add("blink");
+        setTimeout(blink, 2500 + Math.random() * 4000);
+      }
+
+      setTimeout(blink, 3000);
+
+      // Iris follows the mouse, or wanders on touch
+      function lookAt(dx, dy) {
+        iris.style.transform =
+          "translate(" + dx + "px, " + dy + "px)";
+      }
+
+      if (window.matchMedia("(hover: hover)").matches) {
+        document.addEventListener("mousemove", (event) => {
+          const box = eyeball.getBoundingClientRect();
+          const x = event.clientX -
+            (box.left + box.width / 2);
+          const y = event.clientY -
+            (box.top + box.height / 2);
+          const distance = Math.hypot(x, y) || 1;
+
+          lookAt(
+            (x / distance) * Math.min(distance / 40, 7),
+            (y / distance) * Math.min(distance / 40, 3)
+          );
+        });
+      } else {
+        setInterval(() => {
+          lookAt(
+            (Math.random() - 0.5) * 12,
+            (Math.random() - 0.5) * 5
+          );
+        }, 2200);
+      }
+    }
+
+    if (reducedMotion) {
+      startEye();
+    } else {
+      eyeball.addEventListener(
+        "animationend",
+        startEye,
+        { once: true }
+      );
     }
   </script>
 
