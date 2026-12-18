@@ -8,6 +8,22 @@
   <title>Play Elementfall | Shellfire Games</title>
   <meta name="description" content="Play Elementfall, an online elemental card strategy game by Shellfire Games, directly in your browser.">
 
+  <link rel="canonical" href="https://shellfiregames.com/play/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#111827">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShellFire Games">
+  <meta property="og:title" content="Play Elementfall | ShellFire Games">
+  <meta property="og:description" content="Build decks, summon creatures, and capture territory in this elemental card strategy game. Plays right in your browser.">
+  <meta property="og:url" content="https://shellfiregames.com/play/">
+  <meta property="og:image" content="https://shellfiregames.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
   <style>
     * {
       box-sizing: border-box;
@@ -56,6 +72,33 @@
       color: white;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .fullscreen-button {
+      padding: 6px 12px;
+      border: 1px solid #3a4660;
+      border-radius: 6px;
+      background: transparent;
+      color: #d6dce8;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .fullscreen-button:hover {
+      border-color: #ff7938;
+      color: white;
+    }
+
+    :focus-visible {
+      outline: 3px solid #ffbc67;
+      outline-offset: 2px;
+    }
+
     iframe {
       width: 100%;
       flex: 1;
@@ -70,15 +113,40 @@
   <div class="game-container">
     <header class="topbar">
       <span class="brand">ELEMENTFALL</span>
-      <a href="/">Shellfire Games</a>
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="fullscreen-button"
+          id="fullscreen-button"
+          hidden
+        >
+          &#x26F6; Fullscreen
+        </button>
+        <a href="/">&larr; Shellfire Games</a>
+      </div>
     </header>
 
     <iframe
+      id="game"
       src="https://elementfall-game.tiny-feather-28ea.workers.dev/"
       title="Play Elementfall"
       allow="fullscreen; autoplay"
       allowfullscreen>
     </iframe>
   </div>
+
+  <script>
+    // FULLSCREEN (only shown where the browser supports it)
+    const fullscreenButton =
+      document.getElementById("fullscreen-button");
+    const game = document.getElementById("game");
+
+    if (document.fullscreenEnabled) {
+      fullscreenButton.hidden = false;
+      fullscreenButton.addEventListener("click", () => {
+        game.requestFullscreen().catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
