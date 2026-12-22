@@ -711,6 +711,160 @@
       line-height: 1.5;
     }
 
+    /* COMING SOON GAMES */
+
+    .upcoming-title {
+      margin: 70px 0 0;
+      font-size: clamp(24px, 3vw, 30px);
+    }
+
+    .upcoming {
+      margin-top: 26px;
+    }
+
+    .upcoming .game-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+
+    .upcoming-art {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #0b0d14;
+    }
+
+    .upcoming-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .upcoming .game-card:hover .upcoming-art img {
+      transform: scale(1.05);
+    }
+
+    .soon-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: rgba(8, 10, 14, 0.8);
+      border: 1px solid var(--orange);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .upcoming-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 22px 26px 28px;
+    }
+
+    .upcoming .game-card h3 {
+      font-size: 25px;
+      margin: 8px 0 14px;
+    }
+
+    .upcoming .pills {
+      margin-bottom: 14px;
+    }
+
+    .upcoming .pill {
+      font-size: 12px;
+      padding: 4px 10px;
+    }
+
+    .pill-mature {
+      border-color: #ff3b2f66;
+      color: #ffb3a8;
+    }
+
+    .upcoming .game-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* SOCIAL LINKS (filled from the SOCIALS list in the script) */
+
+    .community {
+      margin-top: 45px;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .socials a {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 30px;
+      border: 1px solid #ffffff26;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      transition:
+        border-color 0.25s,
+        color 0.25s,
+        transform 0.25s;
+    }
+
+    .socials a:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .socials .discord {
+      background: #5865f2;
+      border-color: #5865f2;
+      color: white;
+    }
+
+    .socials .discord:hover {
+      background: #4752c4;
+      border-color: #4752c4;
+      color: white;
+    }
+
+    .socials[hidden] {
+      display: none;
+    }
+
+    footer .socials {
+      margin: 0 0 16px;
+      gap: 18px;
+    }
+
+    footer .socials a {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #a4aab5;
+      font-weight: normal;
+    }
+
+    footer .socials a:hover {
+      color: var(--orange);
+      background: none;
+    }
+
     /* NEXT PROJECT TEASER */
 
     .teaser {
@@ -1298,11 +1452,102 @@
 
     </article>
 
+    <!-- COMING SOON -->
+
+    <h3 class="upcoming-title">Coming Soon</h3>
+
+    <div class="game-grid upcoming">
+
+      <article class="game-card">
+        <div class="upcoming-art">
+          <img
+            src="respawn-protocol.webp"
+            alt="Respawn Protocol: a newly printed clone stands in a torchlit dungeon with a small drone at his shoulder as goblins close in"
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="upcoming-body">
+          <div class="tag">Sci-fi crafting crawler</div>
+          <h3>Respawn Protocol</h3>
+          <div class="pills">
+            <span class="pill">First-person</span>
+            <span class="pill">Online co-op</span>
+            <span class="pill">Crafting</span>
+            <span class="pill pill-mature">18+</span>
+          </div>
+          <p>
+            You wake in a vat as Print 37. Thirty-six of you
+            already died down here. Fight, craft and loot your
+            way down a polite alien AI's fake dungeon, with a
+            swearing drone as your only friend. Try not to die.
+            Again.
+          </p>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="upcoming-art">
+          <img
+            src="ribbit-rising.webp"
+            alt="Ribbit Rising: a small orange octopus swims through a deep blue sea full of shrimp, clams and jellyfish"
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="upcoming-body">
+          <div class="tag">Grow and devour</div>
+          <h3>Ribbit Rising</h3>
+          <div class="pills">
+            <span class="pill">Eat to grow</span>
+            <span class="pill">7 animal stories</span>
+          </div>
+          <p>
+            Start tiny. Eat anything smaller than you. Grow from
+            a worm to a frog that swallows the universe, with
+            every new animal growing big enough to eat the last.
+          </p>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="upcoming-art">
+          <img
+            src="world-flight.webp"
+            alt="World Flight Simulator: a fighter jet flies low over the Grand Canyon"
+            width="800"
+            height="450"
+            loading="lazy"
+          >
+          <span class="soon-badge">Coming Soon</span>
+        </div>
+        <div class="upcoming-body">
+          <div class="tag">Open-world flight &amp; driving</div>
+          <h3>World Flight Simulator</h3>
+          <div class="pills">
+            <span class="pill">Real 3D Earth</span>
+            <span class="pill">Fly or drive</span>
+          </div>
+          <p>
+            Fly a jet over the Grand Canyon, race through real
+            cities, take a road trip across the country or try
+            to outrun the police, all on a full-size 3D map of
+            the real world.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
     <!-- NEXT PROJECT TEASER -->
 
     <article class="game-card teaser">
       <div>
-        <div class="tag">Next Project · In the Forge</div>
+        <div class="tag">Secret Project · In the Forge</div>
 
         <h3>
           Project <span class="redacted">CLASSIFIED</span>
@@ -1404,6 +1649,11 @@
       Business Inquiries | Player Support | Collaborations
     </p>
 
+    <div class="community" id="community" hidden>
+      <h3>Join the Community</h3>
+      <ul class="socials" id="socials"></ul>
+    </div>
+
     <div class="share">
       <h3>Know someone who'd like our games?</h3>
 
@@ -1482,6 +1732,7 @@
   <!-- FOOTER -->
 
   <footer>
+    <ul class="socials" id="footer-socials" aria-label="ShellFire Games on social media" hidden></ul>
     &copy; <span id="year"></span>
     ShellFire Games. All rights reserved.
   </footer>
@@ -1490,6 +1741,51 @@
     // CURRENT YEAR
     document.getElementById("year").textContent =
       new Date().getFullYear();
+
+    // SOCIAL LINKS: paste a full link between the quotes to show it.
+    // Empty ones stay hidden.
+    const SOCIALS = [
+      { name: "Discord", url: "", label: "Join our Discord", className: "discord" },
+      { name: "YouTube", url: "" },
+      { name: "TikTok", url: "" },
+      { name: "Instagram", url: "" },
+      { name: "X", url: "" },
+      { name: "Bluesky", url: "" },
+      { name: "itch.io", url: "" },
+      { name: "Steam", url: "" }
+    ].filter((social) => social.url);
+
+    if (SOCIALS.length) {
+      const makeLink = (social, text) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+
+        link.href = social.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = text;
+        item.appendChild(link);
+
+        return { item, link };
+      };
+
+      const socialList = document.getElementById("socials");
+      const footerSocials = document.getElementById("footer-socials");
+
+      SOCIALS.forEach((social) => {
+        const big = makeLink(social, social.label || social.name);
+
+        if (social.className) {
+          big.link.className = social.className;
+        }
+
+        socialList.appendChild(big.item);
+        footerSocials.appendChild(makeLink(social, social.name).item);
+      });
+
+      document.getElementById("community").hidden = false;
+      footerSocials.hidden = false;
+    }
 
     // ANIMATED EMBERS
     const emberContainer =
