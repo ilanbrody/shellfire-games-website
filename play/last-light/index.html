@@ -106,6 +106,12 @@
       border: none;
       background: #090d18;
     }
+    @media (max-width: 600px) {
+      .brand { display: none; }
+      .topbar { justify-content: flex-end; padding: 0 10px; }
+      .topbar-actions { gap: 10px; }
+      .topbar a, .fullscreen-button { font-size: 11px; }
+    }
   </style>
 </head>
 
@@ -122,6 +128,7 @@
         >
           &#x26F6; Fullscreen
         </button>
+        <a href="/leaderboard/" target="_blank" rel="noopener" aria-label="Open leaderboard in a new tab">Leaderboard &#x2197;</a>
         <a href="/">&larr; Shellfire Games</a>
       </div>
     </header>
@@ -148,5 +155,7 @@
       });
     }
   </script>
+  <script src="/leaderboard.js"></script>
+  <script src="/play-points.js" data-game="last-light"></script>
 </body>
 </html>

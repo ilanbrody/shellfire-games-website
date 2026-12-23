@@ -76,14 +76,13 @@
     const loading = document.getElementById("loading");
     const note = document.getElementById("note");
 
-    // GitHub caps files at 100 MB, so the game's data comes in two halves that are
+    // GitHub caps files at 100 MB, so the game's data comes in parts that are
     // joined here before Unity starts.
-    const PARTS = ["Build/last-light.data.part1", "Build/last-light.data.part2"];
+    const PARTS = ['Build/last-light.data.part1', 'Build/last-light.data.part2'];
+    const TOTAL = 146528565;
     const bar = document.getElementById("bar");
 
     async function fetchParts() {
-      const sizes = [73270105, 73270105];
-      const total = sizes[0] + sizes[1];
       let got = 0;
       const chunks = [];
       for (const url of PARTS) {
@@ -95,7 +94,7 @@
           if (done) break;
           chunks.push(value);
           got += value.length;
-          bar.style.width = (got / total * 80) + "%";
+          bar.style.width = (got / TOTAL * 80) + "%";
         }
       }
       return URL.createObjectURL(new Blob(chunks));
@@ -127,7 +126,7 @@
         },
         errorHandler: (message) => {
           const text = String(message && message.message || message);
-          if (/pointer ?lock|WrongDocumentError/i.test(text)) {
+          if (/pointer ?lock|WrongDocumentError|not granted|NotAllowedError/i.test(text)) {
             console.warn("mouse lock refused: " + text);
             return true;
           }

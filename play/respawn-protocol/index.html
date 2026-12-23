@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Play Respawn Protocol | ShellFire Games</title>
+  <meta name="description" content="Play Respawn Protocol, a sci-fi crafting crawler by ShellFire Games, in your browser.">
+
+  <link rel="canonical" href="https://shellfiregames.com/play/respawn-protocol/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#111827">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShellFire Games">
+  <meta property="og:title" content="Play Respawn Protocol | ShellFire Games">
+  <meta property="og:description" content="Play Respawn Protocol, a sci-fi crafting crawler by ShellFire Games, in your browser.">
+  <meta property="og:url" content="https://shellfiregames.com/play/respawn-protocol/">
+  <meta property="og:image" content="https://shellfiregames.com/respawn-protocol.webp">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="450">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #090d18;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .game-container {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: #111827;
+      border-bottom: 1px solid #293246;
+    }
+
+    .brand {
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .topbar a {
+      color: #d6dce8;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .topbar a:hover {
+      color: white;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .fullscreen-button {
+      padding: 6px 12px;
+      border: 1px solid #3a4660;
+      border-radius: 6px;
+      background: transparent;
+      color: #d6dce8;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .fullscreen-button:hover {
+      border-color: #ff7938;
+      color: white;
+    }
+
+    :focus-visible {
+      outline: 3px solid #ffbc67;
+      outline-offset: 2px;
+    }
+
+    iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      border: none;
+      background: #090d18;
+    }
+    @media (max-width: 600px) {
+      .brand { display: none; }
+      .topbar { justify-content: flex-end; padding: 0 10px; }
+      .topbar-actions { gap: 10px; }
+      .topbar a, .fullscreen-button { font-size: 11px; }
+    }
+
+    .gate {
+      position: absolute;
+      inset: 48px 0 0;
+      display: grid;
+      place-content: center;
+      gap: 18px;
+      padding: 20px;
+      text-align: center;
+      background: #090d18;
+    }
+
+    .gate h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .gate p {
+      margin: 0 auto;
+      max-width: 440px;
+      color: #a4aab5;
+      line-height: 1.6;
+    }
+
+    .gate button {
+      justify-self: center;
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #ffad57, #ff642c);
+      color: #160d08;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game-container">
+    <header class="topbar">
+      <span class="brand">RESPAWN PROTOCOL</span>
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="fullscreen-button"
+          id="fullscreen-button"
+          hidden
+        >
+          &#x26F6; Fullscreen
+        </button>
+        <a href="/leaderboard/" target="_blank" rel="noopener" aria-label="Open leaderboard in a new tab">Leaderboard &#x2197;</a>
+        <a href="/">&larr; Shellfire Games</a>
+      </div>
+    </header>
+
+    <iframe
+      id="game"
+      data-src="game/"
+      title="Play Respawn Protocol"
+      allow="fullscreen; autoplay"
+      allowfullscreen>
+    </iframe>
+
+    <div class="gate" id="gate">
+      <h1>18+</h1>
+      <p>Respawn Protocol is for adults. It has blood, gore and strong language.</p>
+      <button type="button" id="gate-yes">I'm 18 or older: play</button>
+      <a href="/">&larr; Back to ShellFire Games</a>
+    </div>
+  </div>
+
+  <script>
+    // AGE CHECK: the game only loads after it
+    document.getElementById("gate-yes").addEventListener("click", () => {
+      game.src = game.dataset.src;
+      document.getElementById("gate").remove();
+      game.focus();
+    });
+
+    // FULLSCREEN (only shown where the browser supports it)
+    const fullscreenButton =
+      document.getElementById("fullscreen-button");
+    const game = document.getElementById("game");
+
+    if (document.fullscreenEnabled) {
+      fullscreenButton.hidden = false;
+      fullscreenButton.addEventListener("click", () => {
+        game.requestFullscreen().catch(() => {});
+      });
+    }
+  </script>
+  <script src="/leaderboard.js"></script>
+  <script src="/play-points.js" data-game="respawn-protocol"></script>
+</body>
+</html>

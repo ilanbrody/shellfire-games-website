@@ -94,7 +94,7 @@
         },
         errorHandler: (message) => {
           const text = String(message && message.message || message);
-          if (/pointer ?lock|WrongDocumentError/i.test(text)) {
+          if (/pointer ?lock|WrongDocumentError|not granted|NotAllowedError/i.test(text)) {
             console.warn("mouse lock refused: " + text);
             return true;
           }
