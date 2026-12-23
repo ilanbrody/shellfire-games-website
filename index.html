@@ -960,85 +960,290 @@
 
     /* LEADERBOARD */
 
+    .board-section {
+      position: relative;
+    }
+
+    .board-section::before {
+      content: "";
+      position: absolute;
+      inset: 40px 0 auto;
+      height: 420px;
+      background: radial-gradient(ellipse at 30% 40%, #ff7a2a22, transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .countdown {
+      display: grid;
+      gap: 6px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid #ffbc6755;
+      background: linear-gradient(150deg, #2a1d12, #151219);
+      box-shadow: 0 0 40px #ff7a2a1f;
+    }
+
+    .countdown-label {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .countdown-time {
+      display: flex;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .countdown-time b {
+      color: var(--text);
+      font-size: 28px;
+      font-variant-numeric: tabular-nums;
+      margin-right: 2px;
+    }
+
     .board {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 30px;
-      margin-top: 36px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 26px;
+      margin-top: 34px;
+      align-items: start;
+    }
+
+    .board-side {
+      display: grid;
+      gap: 26px;
     }
 
     .board-panel {
       padding: 28px;
-      border-radius: 14px;
+      border-radius: 16px;
       background: linear-gradient(150deg, #1e222d, #11141b);
       border: 1px solid #34313a;
     }
 
-    .board-panel h3 {
-      margin: 0 0 16px;
+    .panel-title {
+      margin: 0 0 22px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    .board-details {
+    /* podium: 2nd, 1st, 3rd */
+
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+      gap: 12px;
+      margin: 0 0 8px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .spot {
+      --medal: #cfd6e0;
       display: flex;
-      justify-content: center;
-      margin-top: 30px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
     }
 
-    .board-table {
+    .spot.first {
+      --medal: #ffc94a;
+      order: 2;
+    }
+
+    .spot.second {
+      order: 1;
+    }
+
+    .spot.third {
+      --medal: #e08a4a;
+      order: 3;
+    }
+
+    .spot .crown {
+      height: 26px;
+      font-size: 22px;
+      line-height: 26px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #2a2f3c center / cover no-repeat;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 24px;
+      overflow: hidden;
+    }
+
+    .spot .avatar {
+      border: 3px solid var(--medal);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--medal) 45%, transparent);
+    }
+
+    .spot.first .avatar {
+      width: 86px;
+      height: 86px;
+      font-size: 32px;
+    }
+
+    .spot.empty .avatar {
+      border-style: dashed;
+      box-shadow: none;
+      color: var(--muted);
+    }
+
+    .spot-name {
+      max-width: 100%;
+      margin-top: 10px;
+      font-weight: bold;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .spot.empty .spot-name {
+      color: var(--muted);
+      font-weight: normal;
+      font-size: 14px;
+    }
+
+    .spot-points {
+      color: var(--medal);
+      font-size: 14px;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pedestal {
+      display: grid;
+      place-items: center;
       width: 100%;
-      border-collapse: collapse;
+      margin-top: 12px;
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--medal) 35%, #1a1d26), #14161d);
+      border-top: 2px solid var(--medal);
+      color: var(--medal);
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .first .pedestal {
+      height: 96px;
+    }
+
+    .second .pedestal {
+      height: 70px;
+    }
+
+    .third .pedestal {
+      height: 52px;
+    }
+
+    /* places 4-10 */
+
+    .ranks {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 34px 36px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .rank-row:nth-child(odd) {
+      background: #ffffff06;
+    }
+
+    .rank-row .avatar {
+      width: 36px;
+      height: 36px;
       font-size: 15px;
     }
 
-    .board-table th,
-    .board-table td {
-      padding: 10px 8px;
-      border-bottom: 1px solid #ffffff12;
-      text-align: left;
-    }
-
-    .board-table th {
+    .rank-num {
       color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .board-table td:last-child,
-    .board-table th:last-child {
-      text-align: right;
-    }
-
-    .board-table tr.prize td:first-child {
-      color: var(--gold);
       font-weight: bold;
-    }
-
-    .board-table td.board-empty {
-      color: var(--muted);
       text-align: center;
     }
 
-    .board-me {
-      display: grid;
+    .rank-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rank-points {
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-row.prize .rank-num {
+      color: var(--gold);
+    }
+
+    .prize-chip {
+      margin-left: 8px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: #ffbc6722;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      vertical-align: middle;
+    }
+
+    .rank-row.me {
+      outline: 1px solid var(--orange);
+      background: #ff793814;
+    }
+
+    .prize-line {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 24px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #ffffff12;
+      margin: 10px 0;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
-    .board-me[hidden] {
-      display: none;
-    }
-
-    .board-me p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .board-me strong {
-      color: var(--text);
+    .prize-line::before,
+    .prize-line::after {
+      content: "";
+      flex: 1;
+      border-top: 2px dashed #ffbc6766;
     }
 
     .board-buttons {
@@ -1047,20 +1252,36 @@
       gap: 10px;
     }
 
-    .board-buttons button {
+    .board-buttons button,
+    .board-buttons a {
+      display: inline-block;
       padding: 10px 16px;
       border-radius: 7px;
       border: 1px solid #ffffff33;
       background: transparent;
       color: var(--text);
       font: inherit;
+      font-size: 14px;
       font-weight: bold;
+      text-decoration: none;
       cursor: pointer;
     }
 
-    .board-buttons button:hover {
+    .board-buttons button:hover,
+    .board-buttons a:hover {
       border-color: var(--orange);
       color: var(--orange);
+    }
+
+    .board-buttons .primary {
+      border: 0;
+      background: linear-gradient(135deg, #ffad57, #ff642c);
+      color: #160d08;
+    }
+
+    .board-buttons .primary:hover {
+      color: #160d08;
+      box-shadow: 0 6px 24px #ff642c66;
     }
 
     .board-buttons .discord {
@@ -1074,25 +1295,130 @@
       color: white;
     }
 
-    .earn {
+    /* climb the board */
+
+    .climb {
+      border-color: #ff793866;
+      box-shadow: 0 0 50px #ff7a2a14;
+    }
+
+    .climb-text {
+      margin: 0 0 18px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .climb-text b {
+      color: var(--gold);
+    }
+
+    .climb-stats {
       display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .climb-stats div {
+      display: grid;
+      gap: 2px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0d0f15;
+      border: 1px solid #ffffff12;
+    }
+
+    .climb-stats strong {
+      font-size: 30px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffd27a, #ff6a2c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .climb-stats span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 4px;
+      border-radius: 50%;
+      background: #7d828d;
+      vertical-align: middle;
+    }
+
+    .status-dot.active {
+      background: #4ade80;
+      box-shadow: 0 0 0 0 #4ade8099;
+      animation: livePulse 2s infinite;
+    }
+
+    @keyframes livePulse {
+      70% {
+        box-shadow: 0 0 0 8px #4ade8000;
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 #4ade8000;
+      }
+    }
+
+    .gift {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .board-summary {
+      margin: 16px 0 0;
+      color: #7d828d;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* ways to score */
+
+    .score-ways {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .earn li {
-      color: var(--muted);
-      line-height: 1.6;
+    .score-ways li {
+      display: grid;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0d0f15;
+      border: 1px solid #ffffff12;
     }
 
-    .earn strong {
+    .way-icon {
+      font-size: 22px;
+    }
+
+    .score-ways strong {
       color: var(--gold);
     }
 
+    .score-ways span:last-child {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
     .board-note {
-      margin-top: 18px;
+      margin: 16px 0 0;
       color: #7d828d;
       font-size: 13px;
       line-height: 1.6;
@@ -1100,23 +1426,6 @@
 
     .board-note a {
       color: var(--gold);
-    }
-
-    .challenge {
-      margin-top: 20px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      border: 1px dashed #ff793866;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .challenge[hidden] {
-      display: none;
-    }
-
-    .challenge strong {
-      color: var(--text);
     }
 
     /* ABOUT */
@@ -1454,6 +1763,14 @@
 
       .board-panel {
         padding: 20px;
+      }
+
+      .countdown {
+        width: 100%;
+      }
+
+      .score-ways {
+        grid-template-columns: 1fr;
       }
 
       .featured-body {
@@ -1851,52 +2168,85 @@
 
   <!-- LEADERBOARD -->
 
-  <section class="content reveal" id="leaderboard">
+  <section class="content reveal board-section" id="leaderboard">
 
-    <div class="eyebrow">
-      PLAY &amp; WIN
+    <div class="board-head">
+      <div>
+        <div class="eyebrow">
+          ELEMENTFALL COMPETITION
+        </div>
+
+        <h2>Monthly Leaderboard</h2>
+
+        <p class="subtitle">
+          Earn points in Elementfall using your Elementfall username.
+          The top 3 eligible players each month receive a gift card after winner review.
+        </p>
+      </div>
+
+      <div class="countdown" aria-live="off">
+        <span class="countdown-label">
+          <span class="status-dot" id="board-state-dot"></span>
+          <span id="board-state">Competition</span> &middot; ends in
+        </span>
+        <span class="countdown-time">
+          <span><b id="cd-d">--</b>d</span>
+          <span><b id="cd-h">--</b>h</span>
+          <span><b id="cd-m">--</b>m</span>
+          <span><b id="cd-s">--</b>s</span>
+        </span>
+      </div>
     </div>
-
-    <h2>Monthly Leaderboard</h2>
-
-    <p class="subtitle">
-      Earn points in Elementfall using your Elementfall username.
-      The top 3 eligible players each month receive a gift card after winner review.
-    </p>
 
     <div class="board">
 
       <div class="board-panel">
-        <h3 id="board-title">This Month's Top 10</h3>
-        <table class="board-table">
-          <thead>
-            <tr><th>#</th><th>Player</th><th>Points</th></tr>
-          </thead>
-          <tbody id="board-rows">
-            <tr><td colspan="3" class="board-empty" id="board-status">Loading this month's standings...</td></tr>
-          </tbody>
-        </table>
-        <p class="board-note" id="board-summary" role="status" aria-live="polite"></p>
+        <h3 class="panel-title" id="board-title">This Month's Top 10</h3>
+
+        <ol class="podium" id="board-podium" aria-label="Top 3"></ol>
+
+        <div class="prize-line" aria-hidden="true">Top 3 win gift cards</div>
+
+        <ol class="ranks" id="board-ranks" aria-label="Places 4 to 10"></ol>
+
+        <p class="board-summary" id="board-summary" role="status" aria-live="polite">Loading this month's standings...</p>
       </div>
 
-      <div class="board-panel">
-        <h3>How to Earn Points</h3>
-        <ul class="earn">
-          <li><strong>Client time:</strong> 1 point per minute in the signed-in client, including AFK time, up to 300 points (5 hours) per day.</li>
-          <li><strong>PvP:</strong> 15 points for a win or 5 for a completed loss, plus 10 for your first PvP win each day.</li>
-          <li><strong>Campaign:</strong> your first clear of each stage this month earns 10 + 5 &times; the stage number (stages 1&ndash;10).</li>
-          <li><strong>Campaign replay wins:</strong> 3 points each, up to 15 replay points per day.</li>
-        </ul>
-        <p class="board-note">
-          Days and months reset at midnight UTC. Result bonuses require 60 seconds of tracked battle activity, with up to 50 completed matches earning bonuses daily.
-          Practice, tutorials and offline gaps do not earn points. Equal scores share a rank; prize ties are reviewed before winners are confirmed.
-        </p>
+      <div class="board-side">
+
+        <div class="board-panel climb">
+          <h3 class="panel-title">Climb the Board</h3>
+          <p class="climb-text" id="board-climb">
+            Every match counts. Play now and put your name on the podium.
+          </p>
+          <div class="climb-stats">
+            <div><strong id="board-players">0</strong><span>players competing</span></div>
+            <div><strong id="board-matches">0</strong><span>matches this month</span></div>
+          </div>
+          <div class="board-buttons">
+            <a href="/play/" class="primary">Play Elementfall</a>
+            <a href="/leaderboard/" target="_blank" rel="noopener" id="board-details">Full standings</a>
+          </div>
+        </div>
+
+        <div class="board-panel">
+          <h3 class="panel-title">Ways to Score</h3>
+          <ul class="score-ways">
+            <li><span class="way-icon" aria-hidden="true">&#x23F1;&#xFE0F;</span><strong>+1 a minute</strong><span>while signed in to the game (idle time counts), up to 300 a day</span></li>
+            <li><span class="way-icon" aria-hidden="true">&#x2694;&#xFE0F;</span><strong>+15 per PvP win</strong><span>+5 for a finished loss, +10 for your first win each day</span></li>
+            <li><span class="way-icon" aria-hidden="true">&#x1F5FA;&#xFE0F;</span><strong>+15 to +60</strong><span>first clear of each campaign stage this month (10 + 5 &times; stage)</span></li>
+            <li><span class="way-icon" aria-hidden="true">&#x1F501;</span><strong>+3 per replay win</strong><span>campaign replays, up to 15 a day</span></li>
+          </ul>
+          <p class="board-note">
+            Days and months reset at midnight UTC. Result bonuses need 60 seconds of
+            tracked battle activity, with up to 50 completed matches earning bonuses a day.
+            Practice, tutorials and offline gaps don't earn points. Equal scores share a
+            rank; prize ties are reviewed before winners are confirmed.
+          </p>
+        </div>
+
       </div>
 
-    </div>
-
-    <div class="board-details">
-      <a href="/leaderboard/" target="_blank" rel="noopener" class="button button-secondary" id="board-details">More details</a>
     </div>
 
   </section>
@@ -2068,7 +2418,7 @@
     ShellFire Games. All rights reserved.
   </footer>
 
-  <script src="https://elementfall-game.tiny-feather-28ea.workers.dev/leaderboard/overview.js" defer></script>
+  <script src="/leaderboard-ui/overview.js" defer></script>
 
   <script>
     // CURRENT YEAR
