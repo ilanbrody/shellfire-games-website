@@ -978,6 +978,12 @@
       margin: 0 0 16px;
     }
 
+    .board-details {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
     .board-table {
       width: 100%;
       border-collapse: collapse;
@@ -1871,7 +1877,6 @@
           </tbody>
         </table>
         <p class="board-note" id="board-summary" role="status" aria-live="polite"></p>
-        <a href="/leaderboard/" target="_blank" rel="noopener" class="button button-secondary" id="board-details">More details</a>
       </div>
 
       <div class="board-panel">
@@ -1888,6 +1893,10 @@
         </p>
       </div>
 
+    </div>
+
+    <div class="board-details">
+      <a href="/leaderboard/" target="_blank" rel="noopener" class="button button-secondary" id="board-details">More details</a>
     </div>
 
   </section>
