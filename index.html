@@ -1526,7 +1526,6 @@
       <a href="#leaderboard">Leaderboard</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a href="/leaderboard/">Leaderboard</a>
       <a href="/play/" class="nav-play">Play</a>
     </div>
   </nav>
@@ -1855,8 +1854,8 @@
     <h2>Monthly Leaderboard</h2>
 
     <p class="subtitle">
-      Play any of our games here on the site to earn points.
-      The top 5 players at the end of each month win a prize.
+      Earn points in Elementfall using your Elementfall username.
+      The top 3 eligible players each month receive a gift card after winner review.
     </p>
 
     <div class="board">
@@ -1868,28 +1867,24 @@
             <tr><th>#</th><th>Player</th><th>Points</th></tr>
           </thead>
           <tbody id="board-rows">
-            <tr><td colspan="3" class="board-empty" id="board-status">The leaderboard opens soon.</td></tr>
+            <tr><td colspan="3" class="board-empty" id="board-status">Loading this month's standings...</td></tr>
           </tbody>
         </table>
+        <p class="board-note" id="board-summary" role="status" aria-live="polite"></p>
+        <a href="/leaderboard/" target="_blank" rel="noopener" class="button button-secondary" id="board-details">More details</a>
       </div>
 
       <div class="board-panel">
-        <div class="board-me" id="board-me" hidden>
-          <p id="board-me-text"></p>
-          <div class="board-buttons" id="board-buttons"></div>
-        </div>
-
         <h3>How to Earn Points</h3>
         <ul class="earn">
-          <li><strong>1 point a minute</strong> while you play, up to 5 hours a day.</li>
-          <li><strong>Daily streak:</strong> play 15+ minutes on days in a row for a bonus that grows to +50 a day.</li>
-          <li><strong>Milestones:</strong> +100 to +300 for beating bosses, finishing stories and completing acts.</li>
-          <li><strong>Weekly challenge:</strong> +300 for this week's goal.</li>
+          <li><strong>Client time:</strong> 1 point per minute in the signed-in client, including AFK time, up to 300 points (5 hours) per day.</li>
+          <li><strong>PvP:</strong> 15 points for a win or 5 for a completed loss, plus 10 for your first PvP win each day.</li>
+          <li><strong>Campaign:</strong> your first clear of each stage this month earns 10 + 5 &times; the stage number (stages 1&ndash;10).</li>
+          <li><strong>Campaign replay wins:</strong> 3 points each, up to 15 replay points per day.</li>
         </ul>
-        <div class="challenge" id="board-challenge" hidden></div>
         <p class="board-note">
-          Open to players 13 and up in the US. Ties go to whoever
-          reached the score first. <a href="/leaderboard/rules/">Official rules</a>
+          Days and months reset at midnight UTC. Result bonuses require 60 seconds of tracked battle activity, with up to 50 completed matches earning bonuses daily.
+          Practice, tutorials and offline gaps do not earn points. Equal scores share a rank; prize ties are reviewed before winners are confirmed.
         </p>
       </div>
 
@@ -2064,7 +2059,7 @@
     ShellFire Games. All rights reserved.
   </footer>
 
-  <script src="/leaderboard.js"></script>
+  <script src="https://elementfall-game.tiny-feather-28ea.workers.dev/leaderboard/overview.js" defer></script>
 
   <script>
     // CURRENT YEAR
@@ -2450,77 +2445,6 @@
     } else {
       visitorEye.classList.add("shown");
     }
-    // LEADERBOARD (leaderboard.js does the talking to the server)
-    const board = window.ShellFireBoard;
-
-    if (board && board.ready) {
-      const rows = document.getElementById("board-rows");
-      const meBox = document.getElementById("board-me");
-      const meText = document.getElementById("board-me-text");
-      const buttons = document.getElementById("board-buttons");
-      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-      const month = new Date().toLocaleString("en-US", { month: "long", timeZone: "America/New_York" });
-
-      document.getElementById("board-title").textContent = month + "'s Top 10";
-
-      const button = (text, cls, onClick) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = text;
-        if (cls) b.className = cls;
-        b.addEventListener("click", onClick);
-        buttons.appendChild(b);
-      };
-
-      const drawTable = async () => {
-        const top = await board.top(10);
-        rows.innerHTML = top.length
-          ? top.map((r) => `<tr class="${r.rank <= 5 ? "prize" : ""}"><td>${r.rank}</td><td>${esc(r.display_name)}</td><td>${Number(r.points).toLocaleString()}</td></tr>`).join("")
-          : `<tr><td colspan="3" class="board-empty">No points yet this month. Be the first!</td></tr>`;
-      };
-
-      const drawMe = async () => {
-        meBox.hidden = false;
-        buttons.innerHTML = "";
-        if (!board.session()) {
-          meText.textContent = "Sign in so your points count. We only show your player name.";
-          if (board.providers.includes("discord")) button("Sign in with Discord", "discord", () => board.signIn("discord"));
-          if (board.providers.includes("google")) button("Sign in with Google", "", () => board.signIn("google"));
-          return;
-        }
-        const s = await board.me();
-        meText.innerHTML = s
-          ? `Playing as <strong>${esc(s.name)}</strong>: ${Number(s.points).toLocaleString()} points this month` +
-            (s.rank ? `, rank <strong>#${s.rank}</strong>` : "") + `. ${s.today_minutes} of 300 minutes today.`
-          : "Signed in.";
-        button("Change name", "", async () => {
-          const name = prompt("Your name on the leaderboard (2 to 24 characters):", s ? s.name : "");
-          if (name && name.trim().length >= 2) { await board.rename(name.trim()); drawMe(); drawTable(); }
-        });
-        button("Sign out", "", () => board.signOut());
-      };
-
-      const drawChallenge = async () => {
-        const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-        const c = (await board.challenges()).find((x) => x.starts_on <= today && today <= x.ends_on);
-        const box = document.getElementById("board-challenge");
-        if (c) {
-          box.hidden = false;
-          box.innerHTML = `<strong>This week's challenge (+${c.points}):</strong> ${esc(c.title)}`;
-        }
-      };
-
-      board.onChange(() => { drawMe(); drawTable(); });
-      board.start().then(() => {
-        drawMe();
-        drawTable();
-        drawChallenge();
-        setInterval(drawTable, 60000);
-      }).catch(() => {
-        document.getElementById("board-status").textContent = "The leaderboard couldn't load. Try again later.";
-      });
-    }
-
   </script>
 
 </body>
