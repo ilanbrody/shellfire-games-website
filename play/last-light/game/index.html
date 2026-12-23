@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Last Light | ShellFire Games</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090d18;
+      color: #f5f5f7;
+      font-family: Arial, sans-serif;
+    }
+
+    #unity-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #090d18;
+      outline: none;
+    }
+
+    .loading {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 16px;
+      text-align: center;
+      background: #090d18;
+    }
+
+    .loading strong {
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+
+    .bar {
+      width: min(320px, 70vw);
+      height: 8px;
+      border-radius: 4px;
+      background: #ffffff1a;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #ffad57, #ff642c);
+      transition: width 0.2s;
+    }
+
+    .note {
+      color: #a4aab5;
+      font-size: 14px;
+      max-width: 420px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+  <div class="loading" id="loading">
+    <strong>LAST LIGHT</strong>
+    <div class="bar"><span id="bar"></span></div>
+    <div class="note" id="note">Loading (about 150 MB, the first load takes a minute)...</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    const note = document.getElementById("note");
+
+    // GitHub caps files at 100 MB, so the game's data comes in two halves that are
+    // joined here before Unity starts.
+    const PARTS = ["Build/last-light.data.part1", "Build/last-light.data.part2"];
+    const bar = document.getElementById("bar");
+
+    async function fetchParts() {
+      const sizes = [73270105, 73270105];
+      const total = sizes[0] + sizes[1];
+      let got = 0;
+      const chunks = [];
+      for (const url of PARTS) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(url + ": " + response.status);
+        const reader = response.body.getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          got += value.length;
+          bar.style.width = (got / total * 80) + "%";
+        }
+      }
+      return URL.createObjectURL(new Blob(chunks));
+    }
+
+    const script = document.createElement("script");
+    script.src = "Build/last-light.loader.js";
+    script.onload = async () => {
+      let dataUrl;
+      try {
+        dataUrl = await fetchParts();
+      } catch (error) {
+        note.textContent = "The game couldn't download: " + error;
+        return;
+      }
+      createUnityInstance(canvas, {
+        dataUrl: dataUrl,
+        cacheControl: () => "no-store",
+        frameworkUrl: "Build/last-light.framework.js.unityweb",
+        codeUrl: "Build/last-light.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "ShellFire Games",
+        productName: "Last Light",
+        productVersion: "2026-12-22",
+        // Unity's default is a browser alert, which freezes the game until it's closed;
+        // a refused mouse lock (pressing Esc, switching tabs) shouldn't do that
+        showBanner: (message, type) => {
+          console.warn("[" + type + "] " + message);
+        },
+        errorHandler: (message) => {
+          const text = String(message && message.message || message);
+          if (/pointer ?lock|WrongDocumentError/i.test(text)) {
+            console.warn("mouse lock refused: " + text);
+            return true;
+          }
+          return false;
+        },
+        matchWebGLToCanvasSize: true,
+        autoSyncPersistentDataPath: true,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+      }, (progress) => {
+        bar.style.width = (80 + progress * 20) + "%";
+      }).then(() => {
+        loading.remove();
+        canvas.focus();
+      }).catch((error) => {
+        note.textContent = "The game couldn't start in this browser: " + error;
+      });
+    };
+    document.body.appendChild(script);
+
+    // clicking the game gives it the keyboard (it sits in an iframe on the site)
+    canvas.addEventListener("pointerdown", () => canvas.focus());
+  </script>
+</body>
+</html>

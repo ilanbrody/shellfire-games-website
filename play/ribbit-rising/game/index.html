@@ -87,6 +87,19 @@
         companyName: "ShellFire Games",
         productName: "Ribbit Rising",
         productVersion: "2026-12-22",
+        // Unity's default is a browser alert, which freezes the game until it's closed;
+        // a refused mouse lock (pressing Esc, switching tabs) shouldn't do that
+        showBanner: (message, type) => {
+          console.warn("[" + type + "] " + message);
+        },
+        errorHandler: (message) => {
+          const text = String(message && message.message || message);
+          if (/pointer ?lock|WrongDocumentError/i.test(text)) {
+            console.warn("mouse lock refused: " + text);
+            return true;
+          }
+          return false;
+        },
         matchWebGLToCanvasSize: true,
         autoSyncPersistentDataPath: true,
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
