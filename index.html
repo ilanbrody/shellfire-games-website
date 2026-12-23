@@ -2484,8 +2484,8 @@
         buttons.innerHTML = "";
         if (!board.session()) {
           meText.textContent = "Sign in so your points count. We only show your player name.";
-          button("Sign in with Discord", "discord", () => board.signIn("discord"));
-          button("Sign in with Google", "", () => board.signIn("google"));
+          if (board.providers.includes("discord")) button("Sign in with Discord", "discord", () => board.signIn("discord"));
+          if (board.providers.includes("google")) button("Sign in with Google", "", () => board.signIn("google"));
           return;
         }
         const s = await board.me();

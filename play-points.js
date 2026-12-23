@@ -41,6 +41,7 @@
   const label = box.querySelector("#points-label");
   const button = box.querySelector("#points-button");
   const menu = box.querySelector("#points-menu");
+  menu.querySelectorAll("[data-provider]").forEach((b) => { if (!board.providers.includes(b.dataset.provider)) b.remove(); });
 
   function toast(text) {
     const t = document.createElement("div");
