@@ -719,7 +719,38 @@
     }
 
     .upcoming {
+      grid-template-columns: repeat(2, 1fr);
       margin-top: 26px;
+    }
+
+    .upcoming-art:hover .play-badge,
+    .upcoming-art:focus-visible .play-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .card-play {
+      align-self: flex-start;
+      margin-top: 20px;
+      padding: 12px 22px;
+      font-size: 15px;
+    }
+
+    .card-soon {
+      cursor: default;
+      color: #a4aab5;
+    }
+
+    .card-soon:hover {
+      border-color: #ffffff40;
+      color: #a4aab5;
+    }
+
+    .upcoming .game-card .fan-note {
+      margin-top: 10px;
+      color: #7d828d;
+      font-size: 12px;
+      line-height: 1.5;
     }
 
     .upcoming .game-card {
@@ -749,7 +780,7 @@
 
     .soon-badge {
       position: absolute;
-      top: 12px;
+      bottom: 12px;
       left: 12px;
       padding: 5px 10px;
       border-radius: 5px;
@@ -1252,6 +1283,10 @@
         padding: 75px 20px;
       }
 
+      .upcoming {
+        grid-template-columns: 1fr;
+      }
+
       .featured-body {
         grid-template-columns: 1fr;
         gap: 26px;
@@ -1468,9 +1503,9 @@
 
     </article>
 
-    <!-- COMING SOON -->
+    <!-- MORE GAMES -->
 
-    <h3 class="upcoming-title">In the Works</h3>
+    <h3 class="upcoming-title">More Games to Play</h3>
 
     <div class="game-grid upcoming">
 
@@ -1479,19 +1514,19 @@
           <img
             src="respawn-protocol.webp"
             alt="Respawn Protocol: a newly printed clone stands in a torchlit dungeon with a small drone at his shoulder as goblins close in"
-            width="800"
-            height="450"
+            width="960"
+            height="540"
             loading="lazy"
           >
-          <span class="soon-badge">In playtesting</span>
-        </div>
+          <span class="soon-badge">Demo</span>
+          </div>
         <div class="upcoming-body">
           <div class="tag">Sci-fi crafting crawler</div>
           <h3>Respawn Protocol</h3>
           <div class="pills">
             <span class="pill">First-person</span>
-            <span class="pill">Online co-op</span>
             <span class="pill">Crafting</span>
+            <span class="pill">Co-op on PC</span>
             <span class="pill pill-mature">18+</span>
           </div>
           <p>
@@ -1503,30 +1538,33 @@
           </p>
           <p class="status">
             <strong>Where it's at:</strong> the first three floors
-            are playable solo or in online co-op, and we're
-            playtesting and polishing them as a demo. The deeper
-            floors are being built now.
+            are playable, and we're playtesting and polishing them
+            as a demo. The browser version is solo; online co-op is
+            in the PC version. The deeper floors are being built now.
           </p>
+          <span class="button button-secondary card-play card-soon">Browser version coming soon</span>
         </div>
       </article>
 
       <article class="game-card">
-        <div class="upcoming-art">
+        <a href="/play/ribbit-rising/" class="upcoming-art" aria-label="Play Ribbit Rising">
           <img
             src="ribbit-rising.webp"
-            alt="Ribbit Rising: a small orange octopus swims through a deep blue sea full of shrimp, clams and jellyfish"
-            width="800"
-            height="450"
+            alt="Ribbit Rising: a giant green frog towers over a worm, an octopus and a purple many-eyed creature in outer space"
+            width="960"
+            height="540"
             loading="lazy"
           >
-          <span class="soon-badge">All 7 stories built</span>
-        </div>
+          <span class="soon-badge">Play in browser</span>
+          <span class="play-badge" aria-hidden="true"></span>
+        </a>
         <div class="upcoming-body">
           <div class="tag">Grow and devour</div>
           <h3>Ribbit Rising</h3>
           <div class="pills">
             <span class="pill">Eat to grow</span>
             <span class="pill">7 animal stories</span>
+            <span class="pill">Controller support</span>
           </div>
           <p>
             Start tiny. Eat anything smaller than you. Grow from
@@ -1537,6 +1575,44 @@
             <strong>Where it's at:</strong> a first version of all
             seven animal stories is playable from start to finish.
           </p>
+          <a href="/play/ribbit-rising/" class="button card-play">Play Ribbit Rising</a>
+        </div>
+      </article>
+
+      <article class="game-card">
+        <div class="upcoming-art">
+          <img
+            src="last-light.webp"
+            alt="Last Light: the golden dragon Glaurung lies fallen across a river ravine"
+            width="960"
+            height="540"
+            loading="lazy"
+          >
+          <span class="soon-badge">Prologue + 7 acts</span>
+          </div>
+        <div class="upcoming-body">
+          <div class="tag">First Age action adventure</div>
+          <h3>Last Light</h3>
+          <div class="pills">
+            <span class="pill">Sword combat</span>
+            <span class="pill">Open world</span>
+            <span class="pill">Fan-made</span>
+          </div>
+          <p>
+            Ride and fight through the First Age as Calamor, from
+            the Light of the Two Trees to the last battles against
+            Morgoth's armies, his dragons and his Balrogs.
+          </p>
+          <p class="status">
+            <strong>Where it's at:</strong> the prologue and all
+            seven acts are playable, with side quests between the
+            acts.
+          </p>
+          <p class="fan-note">
+            A free fan game set in J.R.R. Tolkien's world. Not
+            affiliated with the Tolkien Estate.
+          </p>
+          <span class="button button-secondary card-play card-soon">Browser version coming soon</span>
         </div>
       </article>
 
@@ -1544,12 +1620,12 @@
         <div class="upcoming-art">
           <img
             src="world-flight.webp"
-            alt="World Flight Simulator: a fighter jet flies low over the Grand Canyon"
-            width="800"
-            height="450"
+            alt="World Flight Simulator: a fighter jet flies over the Golden Gate Bridge and San Francisco Bay"
+            width="960"
+            height="540"
             loading="lazy"
           >
-          <span class="soon-badge">Early build</span>
+          <span class="soon-badge">Early build · PC</span>
         </div>
         <div class="upcoming-body">
           <div class="tag">Open-world flight &amp; driving</div>
@@ -1567,7 +1643,8 @@
           <p class="status">
             <strong>Where it's at:</strong> you can fly the jet and
             drive anywhere in the US. Races, road trips, police
-            chases and trains are in and still being tested.
+            chases and trains are in and still being tested. A
+            browser version is on the way.
           </p>
         </div>
       </article>
@@ -1633,8 +1710,8 @@
           <span>developers</span>
         </div>
         <div class="stat">
-          <strong>1</strong>
-          <span>game you can play today</span>
+          <strong>2</strong>
+          <span>games you can play today</span>
         </div>
         <div class="stat">
           <strong>&infin;</strong>
