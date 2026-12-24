@@ -1515,6 +1515,35 @@
       cursor: pointer;
     }
 
+
+    /* Community cards */
+    .community { max-width:900px; margin:56px auto 0; padding:clamp(24px,5vw,44px); border:1px solid #ffffff16; border-radius:24px; background:radial-gradient(ellipse at top left,#5865f219,transparent 60%),#101218; text-align:left; }
+    .community-eyebrow { color:var(--gold); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .community h3 { margin:10px 0; font-size:clamp(25px,4vw,34px); }
+    .community-intro { margin:0; color:var(--muted); line-height:1.7; }
+    .community .socials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:28px 0 0; }
+    .community .socials li { min-width:0; }
+    .community .socials a { display:flex; align-items:center; gap:16px; height:100%; padding:24px 20px; border:1px solid #ffffff1c; border-radius:16px; background:#ffffff04; color:var(--text); transition:transform .2s,border-color .2s,background .2s; }
+    .community .socials a:hover { transform:translateY(-4px); border-color:#a5adff; background:#5865f21a; color:white; }
+    .community .socials .instagram:hover { border-color:#f18bb9; background:#d945801a; }
+    .social-icon { display:grid; place-items:center; flex:0 0 52px; height:52px; border-radius:15px; background:#5865f2; }
+    .instagram .social-icon { background:linear-gradient(140deg,#7935c8,#da397c 55%,#f8a74b); }
+    .social-icon img { width:28px; height:28px; filter:brightness(0) invert(1); }
+    .social-copy { display:grid; gap:6px; }
+    .social-copy strong { font-size:18px; }
+    .social-copy small { color:#b7bbc8; font-size:13px; font-weight:400; line-height:1.5; }
+    .social-arrow { margin-left:auto; font-size:22px; color:#c7cbd9; }
+    .socials a:focus-visible,.share-button:focus-visible { outline:3px solid var(--gold); outline-offset:5px; }
+    .share { max-width:900px; margin:24px auto 0; padding:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; text-align:left; border:1px solid #ffffff16; border-radius:20px; background:linear-gradient(110deg,#ff79380c,#ffffff03); }
+    .share h3 { margin:0 0 8px; font-size:20px; }
+    .share p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+    .share-button { display:inline-flex; align-items:center; justify-content:center; gap:10px; margin:0; padding:14px 22px; font-size:14px; border-radius:12px; }
+    .share-button svg { width:18px; height:18px; }
+    #share-status:empty { display:none; }
+    #share-status { flex-basis:100%; }
+    @media(max-width:600px) { .community .socials { grid-template-columns:1fr; } .community .socials a { padding:20px 16px; } .share { flex-direction:column; text-align:center; } }
+    @media(prefers-reduced-motion:reduce) { .community .socials a { transition:none; } .community .socials a:hover { transform:none; } }
+
     /* FOOTER */
 
     footer {
@@ -2331,19 +2360,21 @@
     </p>
 
     <div class="community" id="community" hidden>
-      <h3>Join the Community</h3>
+      <span class="community-eyebrow">Better together</span>
+      <h3>Find your people. Fuel the fire.</h3>
+      <p class="community-intro">Talk strategy, share your wins, and see what we’re making next.</p>
       <ul class="socials" id="socials"></ul>
     </div>
 
     <div class="share">
-      <h3>Know someone who'd like our games?</h3>
+      <div><h3>Good games are better with friends.</h3><p>Know someone who’d love Elementfall? Send them our way.</p></div>
 
       <button
         type="button"
         class="button button-secondary share-button"
         id="share-button"
       >
-        Share ShellFire Games
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg> Share the games
       </button>
 
       <p class="contact-note" id="share-status" role="status"></p>
@@ -2431,7 +2462,7 @@
       { name: "Discord", url: "https://discord.gg/2UfStvdMN", label: "Join our Discord", className: "discord" },
       { name: "YouTube", url: "" },
       { name: "TikTok", url: "" },
-      { name: "Instagram", url: "https://www.instagram.com/shellfiregames/" },
+      { name: "Instagram", url: "https://www.instagram.com/shellfiregames/", className: "instagram" },
       { name: "X", url: "" },
       { name: "Bluesky", url: "" },
       { name: "itch.io", url: "" },
@@ -2462,6 +2493,25 @@
           big.link.className = social.className;
         }
 
+        if (["Discord", "Instagram"].includes(social.name)) {
+          const icon = document.createElement("span");
+          icon.className = "social-icon";
+          icon.setAttribute("aria-hidden", "true");
+          const logo = document.createElement("img");
+          logo.src = "/assets/social/" + social.name.toLowerCase() + ".svg";
+          logo.alt = ""; logo.width = 28; logo.height = 28;
+          icon.appendChild(logo);
+          const copy = document.createElement("span");
+          copy.className = "social-copy";
+          const title = document.createElement("strong");
+          title.textContent = social.name === "Discord" ? "Join our Discord" : "Follow on Instagram";
+          const description = document.createElement("small");
+          description.textContent = social.name === "Discord" ? "Meet players. Talk strategy." : "Updates. Behind the scenes.";
+          copy.append(title, description);
+          const arrow = document.createElement("span");
+          arrow.className = "social-arrow"; arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "↗";
+          big.link.replaceChildren(icon, copy, arrow);
+        }
         socialList.appendChild(big.item);
         footerSocials.appendChild(makeLink(social, social.name).item);
       });
